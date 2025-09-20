@@ -36,7 +36,7 @@ Parameters:
 - **Very High Impact**: High GPU stress (total impact < 8.1)
 - **Extreme Impact**: Maximum GPU stress (total impact ≥ 8.1)
 
-> **For a detailed explanation of how these categories are calculated and what they mean, see the [Performance Impact Categories Guide](Performance-Impact-Categories.md).**
+> **For a detailed explanation of how these categories are calculated, see the [Performance Impact Categories Guide](Performance-Impact-Categories.md).**
 
 ### 2. GPU Performance Analysis Section
 
