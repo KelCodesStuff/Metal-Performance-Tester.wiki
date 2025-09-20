@@ -2,7 +2,7 @@ This guide explains the output format when running baseline updates and performa
 
 ## Output Breakdown
 
-### 1. Test Configuration Section
+### 1. Test Configuration
 
 ```
 ## Updating performance baseline...
@@ -34,7 +34,7 @@ Parameters:
 
 > **For a detailed explanation of how these categories are calculated, see the [Performance Impact Categories](Performance-Impact-Categories).**
 
-### 2. GPU Performance Analysis Section
+### 2. GPU Performance Analysis
 
 ```
 ==================================================
@@ -45,16 +45,16 @@ Device: AMD Radeon Pro 5300M
 ```
 
 **What it shows:**
-- **GPU Time**: Actual measured GPU execution time in milliseconds
+- **GPU Time**: The time it takes in milliseconds to render the geometry
 - **Device**: The GPU device being used for testing
 
 **Understanding GPU Time:**
-- Measured using Metal's performance counter sampling
+- Measured using the [Metal](https://developer.apple.com/documentation/metal) performance counter sampling
 - Represents pure GPU processing time (excluding CPU overhead)
 - Lower values indicate better performance
 - Used as the primary metric for regression detection
 
-### 3. Stage Utilization Section
+### 3. Stage Utilization
 
 ```
 STAGE UTILIZATION:
@@ -79,7 +79,7 @@ STAGE UTILIZATION:
   - High pixel-to-vertex ratios
 - **Total Utilization** indicates overall GPU workload efficiency
 
-### 4. Performance Statistics Section
+### 4. Performance Statistics
 
 ```
 PERFORMANCE STATISTICS:
@@ -104,7 +104,7 @@ PERFORMANCE STATISTICS:
   - Low hit rates may suggest memory bandwidth bottlenecks
 - **Instructions Executed** provides insight into computational complexity
 
-### 5. Baseline Saving Section
+### 5. Baseline Saving
 
 ```
 ==================================================
@@ -281,7 +281,7 @@ STAGE UTILIZATION:
 This output format provides comprehensive insights into GPU performance characteristics, making it easy to understand the impact of different test configurations and identify potential performance bottlenecks or regressions.
 ## Output Format Breakdown
 
-### 1. Test Configuration Section
+### 1. Test Configuration
 
 ```
 Updating performance baseline...
@@ -313,7 +313,7 @@ Parameters:
 
 > **For a detailed explanation of how these categories are calculated, see the [Performance Impact Categories](Performance-Impact-Categories).**
 
-### 2. GPU Performance Analysis Section
+### 2. GPU Performance Analysis
 
 ```
 ==================================================
@@ -333,7 +333,7 @@ Device: AMD Radeon Pro 5300M
 - Lower values indicate better performance
 - Used as the primary metric for regression detection
 
-### 3. Stage Utilization Section
+### 3. Stage Utilization
 
 ```
 STAGE UTILIZATION:
@@ -358,7 +358,7 @@ STAGE UTILIZATION:
   - High pixel-to-vertex ratios
 - **Total Utilization** indicates overall GPU workload efficiency
 
-### 4. Performance Statistics Section
+### 4. Performance Statistics
 
 ```
 PERFORMANCE STATISTICS:
@@ -383,7 +383,7 @@ PERFORMANCE STATISTICS:
   - Low hit rates may suggest memory bandwidth bottlenecks
 - **Instructions Executed** provides insight into computational complexity
 
-### 5. Baseline Saving Section
+### 5. Baseline Saving
 
 ```
 ==================================================
@@ -391,11 +391,6 @@ Baseline saved to: /path/to/project/Data/performance_baseline.json
 Baseline updated successfully!
 Program ended with exit code: 0
 ```
-
-**What it shows:**
-- **Baseline saved to**: Full path where the baseline data was saved
-- **Baseline updated successfully!**: Confirmation of successful save
-- **Program ended with exit code: 0**: Successful completion status
 
 **Understanding the Save Process:**
 - Each baseline configuration creates a separate JSON file
@@ -517,28 +512,6 @@ STAGE UTILIZATION:
 1. **Vertex vs Fragment Utilization**: Identifies processing bottlenecks
 2. **Cache Performance**: Indicates memory optimization opportunities
 3. **Instructions Executed**: Shows computational complexity
-
-## Troubleshooting Output Issues
-
-### If GPU Time is 0.0 ms:
-- GPU may not support Metal performance counter sampling
-- Check GPU compatibility in the device list
-- Verify Metal framework availability
-
-### If Utilization is 0%:
-- Performance counters may not be properly initialized
-- Check for Metal driver issues
-- Verify counter sampling support
-
-### If Statistics are all zeros:
-- Raw counter data may not be available
-- Check GPU counter support
-- Verify sampling configuration
-
-### If Baseline Save Fails:
-- Check file system permissions
-- Verify project directory structure
-- Ensure `Data/` folder exists or can be created
 
 ## Performance Trends to Expect
 
