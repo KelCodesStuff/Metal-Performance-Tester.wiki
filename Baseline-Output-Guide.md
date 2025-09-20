@@ -116,7 +116,7 @@ Program ended with exit code: 0
 **What it shows:**
 - **Baseline saved to**: Full path where the baseline data was saved
 - **Baseline updated successfully!**: Confirmation of successful save
-- **Program ended with exit code: Completion status
+- **Program ended with exit code**: Completion status
 
 **Understanding the Save Process:**
 - All baseline configurations use the same JSON file (`performance_baseline.json`)
