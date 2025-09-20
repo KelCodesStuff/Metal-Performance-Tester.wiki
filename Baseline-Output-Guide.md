@@ -116,112 +116,16 @@ Program ended with exit code: 0
 **What it shows:**
 - **Baseline saved to**: Full path where the baseline data was saved
 - **Baseline updated successfully!**: Confirmation of successful save
-- **Program ended with exit code: 0**: Successful completion status
+- **Program ended with exit code: Completion status
 
 **Understanding the Save Process:**
-- Each baseline configuration creates a separate JSON file
-- Files are saved to the project's `Data/` folder
+- All baseline configurations use the same JSON file (`performance_baseline.json`)
+- Each `--update-baseline` command overwrites the existing baseline file
+- The file is saved to the project's `Data/` folder
 - Exit code 0 indicates successful completion
 - Non-zero exit codes indicate errors
 
-## Example Outputs by Baseline
-
-### Low Resolution Baseline
-```
-Test Configuration: Low Baseline
-Parameters:
-- Resolution: 1280x720
-- Triangle count: 10
-- Geometry complexity: 1/10
-- Resolution scale: 1.0x
-Performance Impact: Low Impact
-
-GPU Time: 0.053 ms
-Device: AMD Radeon Pro 5300M
-
-STAGE UTILIZATION:
-   Vertex Shader: 20.0%
-   Fragment Shader: 56.0%
-   Total Utilization: 38.0%
-```
-
-### Moderate Baseline
-```
-Test Configuration: Moderate Baseline
-Parameters:
-- Resolution: 1920x1080
-- Triangle count: 100
-- Geometry complexity: 5/10
-- Resolution scale: 1.0x
-Performance Impact: Medium Impact
-
-GPU Time: 0.724 ms
-Device: AMD Radeon Pro 5300M
-
-STAGE UTILIZATION:
-   Vertex Shader: 26.0%
-   Fragment Shader: 43.0%
-   Total Utilization: 34.5%
-```
-
-### Complex Baseline
-```
-Test Configuration: Complex Baseline
-Parameters:
-- Resolution: 2560x1440
-- Triangle count: 1000
-- Geometry complexity: 8/10
-- Resolution scale: 1.0x
-Performance Impact: High Impact
-
-GPU Time: 5.698 ms
-Device: AMD Radeon Pro 5300M
-
-STAGE UTILIZATION:
-   Vertex Shader: 32.0%
-   Fragment Shader: 23.0%
-   Total Utilization: 27.5%
-```
-
-### High Resolution Baseline
-```
-Test Configuration: High Baseline
-Parameters:
-- Resolution: 3840x2160
-- Triangle count: 2000
-- Geometry complexity: 8/10
-- Resolution scale: 1.0x
-Performance Impact: Very High Impact
-
-GPU Time: 17.251 ms
-Device: AMD Radeon Pro 5300M
-
-STAGE UTILIZATION:
-   Vertex Shader: 91.0%
-   Fragment Shader: 84.0%
-   Total Utilization: 87.5%
-```
-
-### Ultra High Resolution Baseline
-```
-Test Configuration: Ultra High Baseline
-Parameters:
-- Resolution: 7680x4320
-- Triangle count: 4000
-- Geometry complexity: 10/10
-- Resolution scale: 1.0x
-Performance Impact: Extreme Impact
-
-GPU Time: 33.164 ms
-Device: AMD Radeon Pro 5300M
-
-STAGE UTILIZATION:
-   Vertex Shader: 62.0%
-   Fragment Shader: 40.0%
-   Total Utilization: 51.0%
-```
-
-## Key Metrics to Watch
+## Key Metrics to Monitor
 
 ### For Performance Analysis:
 1. **GPU Time**: Primary performance metric
@@ -238,28 +142,6 @@ STAGE UTILIZATION:
 1. **Vertex vs Fragment Utilization**: Identifies processing bottlenecks
 2. **Cache Performance**: Indicates memory optimization opportunities
 3. **Instructions Executed**: Shows computational complexity
-
-## Troubleshooting Output Issues
-
-### If GPU Time is 0.0 ms:
-- GPU may not support Metal performance counter sampling
-- Check GPU compatibility in the device list
-- Verify Metal framework availability
-
-### If Utilization is 0%:
-- Performance counters may not be properly initialized
-- Check for Metal driver issues
-- Verify counter sampling support
-
-### If Statistics are all zeros:
-- Raw counter data may not be available
-- Check GPU counter support
-- Verify sampling configuration
-
-### If Baseline Save Fails:
-- Check file system permissions
-- Verify project directory structure
-- Ensure `Data/` folder exists or can be created
 
 ## Performance Trends to Expect
 
