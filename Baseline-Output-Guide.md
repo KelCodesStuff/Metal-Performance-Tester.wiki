@@ -160,4 +160,4 @@ Program ended with exit code: 0
 - Smaller triangles (higher complexity) stress fragment shaders more
 - Memory access patterns change with complexity levels
 
-**Recommended to read next: [Performance Impact Categories](Performance-Impact-Categories)**
+**The main [README](https://github.com/KelCodesStuff/Metal-Performance-Tracker/blob/main/README.md)**
