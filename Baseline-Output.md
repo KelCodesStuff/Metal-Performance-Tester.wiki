@@ -58,7 +58,7 @@ Program ended with exit code: 0
 
 **Measurement Summary:** 
   - **Iterations:** The
-  - **Device: ** The
+  - **Device:** The
   - **Configuration:** The
 
 **Statistical Analysis**: 
