@@ -34,6 +34,11 @@ Statistical Analysis:
 - Quality: Excellent
 - Sample Count: 100
 
+Stage Utilization:
+- Average Vertex Utilization: 59.0% (SD: 31.4%)
+- Average Fragment Utilization: 69.3% (SD: 31.7%)
+- Average Total Utilization: 61.1% (SD: 26.6%)
+
 Performance Impact: Very High Impact
 
 ============================================================
