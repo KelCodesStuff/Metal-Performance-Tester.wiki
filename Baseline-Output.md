@@ -42,23 +42,71 @@ Baseline updated successfully!
 Program ended with exit code: 0
 ```
 
-**What it shows:**
-- **Test Configuration**: The name of the baseline being used
-- **Parameters**: Detailed configuration settings
-  - **Resolution**: The render target dimensions (width × height)
-  - **Triangle count**: Number of triangles being rendered
-  - **Geometry complexity**: Complexity level from 1/10 to 10/10
-  - **Resolution scale**: Scaling factor applied to the base resolution
-  - **Performance Impact**: Estimated GPU workload classification
+### **What it shows:**
+**Test Configuration**: The name of the baseline being used
+
+**Parameters:**
+- **Resolution**: The render target dimensions (width × height) 
+- **Triangle count**: Number of triangles being rendered
+- **Geometry complexity**: Complexity level from 1/10 to 10/10
+- **Resolution scale**: Scaling factor applied to the base resolution
+
+**Statistical Analysis:**
+- **Measurement Summary**: Overview of the test run and device information
+- **Statistical Analysis**: Detailed performance statistics with quality assessment
+- **Performance Impact**: Calculated GPU workload classification based on actual results
+
+**Multi-Iteration Benefits:**
+- **Improved Accuracy**: Multiple measurements reduce variability and noise
+- **Statistical Reliability**: Average, standard deviation, and confidence intervals
+- **Quality Assessment**: Coefficient of variation indicates measurement reliability
 
 **Performance Impact Categories:**
-- **Low Impact**: Minimal GPU processing (total impact < 0.8)
-- **Medium Impact**: Moderate GPU workload (total impact < 1.6)
-- **High Impact**: Significant GPU processing (total impact < 2.5)
-- **Very High Impact**: High GPU stress (total impact < 8.1)
-- **Extreme Impact**: Maximum GPU stress (total impact ≥ 8.1)
+- **Low Impact**: Minimal GPU processing (impact score < 0.5)
+- **Medium Impact**: Moderate GPU workload (impact score < 1.0)
+- **High Impact**: Significant GPU processing (impact score < 2.0)
+- **Very High Impact**: High GPU stress (impact score ≥ 2.0)
 
 > **For a detailed explanation of how these categories are calculated, see the [Performance Impact Categories](Performance-Impact-Categories).**
+
+### 2. Statistical Analysis
+
+```
+============================================================
+Performance Baseline Complete
+============================================================
+Measurement Summary:
+- Iterations: 100
+- Device: AMD Radeon Pro 5300M
+- Configuration: Low Baseline
+
+Statistical Analysis:
+- Average: 0.046 ms
+- Standard Deviation: 0.002 ms
+- Range: 0.045 - 0.060 ms
+- Median: 0.046 ms
+- Coefficient of Variation: 3.8%
+- Quality: Excellent
+- Sample Count: 100
+```
+
+**What it shows:**
+- **Measurement Summary**: Overview of test parameters and device information
+
+- **Statistical Analysis**: Comprehensive performance metrics based on multiple iterations
+  - **Average**: Average GPU execution time across all iterations
+  - **Standard Deviation**: Measure of variability in the measurements
+  - **Range**: Minimum and maximum values observed
+  - **Median**: Middle value when all measurements are sorted
+  - **Coefficient of Variation**: Relative variability measure (lower is better)
+  - **Quality**: Categorical assessment based on coefficient of variation
+  - **Sample Count**: Total number of measurements used
+
+**Understanding Statistical Metrics:**
+- **Average**: Most reliable single value representing typical performance
+- **Standard Deviation**: Indicates measurement consistency (lower is better)
+- **Coefficient of Variation**: Quality indicator (<5% = Excellent, <10% = Good, <20% = Fair, ≥20% = Poor)
+- **Quality Rating**: Overall assessment of measurement reliability
 
 ### 2. GPU Performance Analysis
 
