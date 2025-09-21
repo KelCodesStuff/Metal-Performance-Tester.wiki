@@ -66,7 +66,7 @@ Program ended with exit code: 0
   - **Standard Deviation**: Measure of variability in the measurements
   - **Range**: Minimum and maximum values observed
   - **Median**: Middle value when all measurements are sorted
-  - **Coefficient of Variation**: Relative variability measure (lower is better)
+  - **Coefficient of Variation**: Quality indicator (<5% = Excellent, <10% = Good, <20% = Fair, ≥20% = Poor)
   - **Quality**: Categorical assessment based on coefficient of variation
   - **Sample Count**: Total number of measurements used
 
@@ -80,11 +80,6 @@ Program ended with exit code: 0
 - **Measurement Summary**: Overview of the test run and device information
 - **Statistical Analysis**: Detailed performance statistics with quality assessment
 - **Performance Impact**: Calculated GPU workload classification based on actual results
-
-**Multi-Iteration Benefits:**
-- **Improved Accuracy**: Multiple measurements reduce variability and noise
-- **Statistical Reliability**: Average, standard deviation, and confidence intervals
-- **Quality Assessment**: Coefficient of variation indicates measurement reliability
 
 **Performance Impact Categories:**
 - **Low Impact**: Minimal GPU processing (impact score < 0.5)
