@@ -1,11 +1,11 @@
-This output guide provides comprehensive insights into GPU performance characteristics, making it easy to understand the impact of different test configurations and identify potential performance bottlenecks and regressions.
+This guide explains the output format when running baseline updates and performance tests in the Metal Performance Tracker tool. The tool uses a multi-iteration statistical approach for more accurate and reliable performance measurements.
 
 ## Output Breakdown
 
 ### 1. Test Configuration
 
 ```
-## Updating performance baseline...
+Updating performance baseline...
 
 Test Configuration: Ultra High Baseline
 Parameters:
@@ -13,7 +13,33 @@ Parameters:
 - Triangle count: 4000
 - Geometry complexity: 10/10
 - Resolution scale: 1.0x
-- Performance Impact: Extreme Impact
+
+Running 100 iterations for statistical analysis...
+Progress: 100% (100/100)
+
+============================================================
+STATISTICAL ANALYSIS COMPLETE
+============================================================
+Measurement Summary:
+- Iterations: 100
+- Device: AMD Radeon Pro 5300M
+- Configuration: Ultra High Baseline
+
+Statistical Analysis:
+- Average: 33.058 ms
+- Standard Deviation: 0.086 ms
+- Range: 32.879 - 33.554 ms
+- Median: 33.053 ms
+- Coefficient of Variation: 0.3%
+- Quality: Excellent
+- Sample Count: 100
+
+Performance Impact: Very High Impact
+
+============================================================
+Baseline saved to: /path/to/project/Data/performance_baseline.json
+Baseline updated successfully!
+Program ended with exit code: 0
 ```
 
 **What it shows:**
