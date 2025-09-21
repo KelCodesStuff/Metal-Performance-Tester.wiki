@@ -18,7 +18,7 @@ Running 100 iterations for statistical analysis...
 Progress: 100% (100/100)
 ```
 
-### **What it shows:**
+### **Explanation:**
 **Updating performance baseline:** The operation being executed
 
 **Test Configuration:** The name of the baseline being used
