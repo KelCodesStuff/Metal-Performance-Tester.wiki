@@ -38,18 +38,18 @@ Measurement Summary:
 - Configuration: Ultra High Baseline
 
 Statistical Analysis:
-- Average: 33.058 ms
-- Standard Deviation: 0.086 ms
-- Range: 32.879 - 33.554 ms
-- Median: 33.053 ms
-- Coefficient of Variation: 0.3%
+- Average: 33.157 ms
+- Standard Deviation: 0.078 ms
+- Range: 33.007 - 33.497 ms
+- Median: 33.163 ms
+- Coefficient of Variation: 0.2%
 - Quality: Excellent
 - Sample Count: 100
 
 Stage Utilization:
-- Average Vertex Utilization: 59.0% (SD: 31.4%)
-- Average Fragment Utilization: 69.3% (SD: 31.7%)
-- Average Total Utilization: 61.1% (SD: 26.6%)
+- Average Vertex Utilization: 59.0%
+- Average Fragment Utilization: 69.3%
+- Average Total Utilization: 61.1%
 
 Performance Impact: Very High Impact
 
@@ -61,9 +61,9 @@ Program ended with exit code: 0
 
 ### **Explanation:**
 **Measurement Summary:** 
-  - **Iterations:** The
-  - **Device:** The
-  - **Configuration:** The
+  - **Iterations:** The number of test runs performed for statistical analysis
+  - **Device:** The GPU hardware being tested
+  - **Configuration:** The baseline preset being executed
 
 **Statistical Analysis**: 
   - **Average**: Average GPU execution time across all iterations
@@ -75,9 +75,14 @@ Program ended with exit code: 0
   - **Sample Count**: Total number of measurements used
 
 **Stage Utilization**: Statistical analysis of GPU utilization metrics
-  - **Average Vertex Utilization**: Mean vertex shader utilization with standard deviation
-  - **Average Fragment Utilization**: Mean fragment shader utilization with standard deviation
-  - **Average Total Utilization**: Mean total GPU utilization with standard deviation
+  - **Average Vertex Utilization**: Mean vertex shader utilization across all iterations
+  - **Average Fragment Utilization**: Mean fragment shader utilization across all iterations
+  - **Average Total Utilization**: Mean total GPU utilization across all iterations
+
+**Understanding Stage Utilization Values:**
+- **High Utilization (80-100%)**: GPU is working efficiently, good performance
+- **Medium Utilization (50-80%)**: Balanced workload, typical for most applications
+- **Low Utilization (<50%)**: May indicate underutilization or bottleneck in other pipeline stages
 
 **Performance Impact:** The result of the baseline run
 
@@ -102,13 +107,9 @@ Program ended with exit code: 0
 - Exit code 0 indicates successful completion
 - Non-zero exit codes indicate errors
 
-## Logic
-**Statistical Analysis:**
-- **Measurement Summary**: Overview of the test run and device information
-- **Statistical Analysis**: Detailed performance statistics with quality assessment
-- **Performance Impact**: Calculated GPU workload classification based on actual results
+## Performance Impact Categories
 
-**Performance Impact Categories:**
+**Performance Calculation:**
 - **Low Impact**: Minimal GPU processing (impact score < 0.5)
 - **Medium Impact**: Moderate GPU workload (impact score < 1.0)
 - **High Impact**: Significant GPU processing (impact score < 2.0)
@@ -151,7 +152,8 @@ Program ended with exit code: 0
 - Smaller triangles (higher complexity) stress fragment shaders more
 - Memory access patterns change with complexity levels
 
-**The main [README](https://github.com/KelCodesStuff/Metal-Performance-Tracker/blob/main/README.md)**
+## Documentation
+The main project [README](https://github.com/KelCodesStuff/Metal-Performance-Tracker/blob/main/README.md)
 
-**The documentation for [Apple Metal](https://github.com/KelCodesStuff/Metal-Performance-Tracker/blob/main/README.md)**
-https://developer.apple.com/documentation/metal
+Apple [Metal](https://developer.apple.com/documentation/metal)
+
