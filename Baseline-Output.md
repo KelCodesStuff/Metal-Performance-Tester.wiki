@@ -51,15 +51,15 @@ Program ended with exit code: 0
 **Test Configuration**: The name of the baseline being used
 
 **Parameters:**
-- **Resolution**: The render target dimensions (width × height) 
-- **Triangle count**: Number of triangles being rendered
-- **Geometry complexity**: Complexity level from 1/10 to 10/10
-- **Resolution scale**: Scaling factor applied to the base resolution
+- **Resolution:** The render target dimensions (width × height) 
+- **Triangle count:** Number of triangles being rendered
+- **Geometry complexity:** Complexity level from 1/10 to 10/10
+- **Resolution scale:** Scaling factor applied to the base resolution
 
 **Measurement Summary**: 
-- Iterations: 
-- Device: 
-- Configuration: 
+- **Iterations:** 
+- **Device: **
+- **Configuration:** 
 
 - **Statistical Analysis**: 
   - **Average**: Average GPU execution time across all iterations
