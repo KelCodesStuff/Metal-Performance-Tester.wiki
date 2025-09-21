@@ -152,3 +152,5 @@ Program ended with exit code: 0
 - Memory access patterns change with complexity levels
 
 **The main [README](https://github.com/KelCodesStuff/Metal-Performance-Tracker/blob/main/README.md)**
+**The documentation for [Apple Metal](https://github.com/KelCodesStuff/Metal-Performance-Tracker/blob/main/README.md)**
+https://developer.apple.com/documentation/metal
