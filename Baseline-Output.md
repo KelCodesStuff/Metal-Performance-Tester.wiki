@@ -1,6 +1,6 @@
 This guide explains the output format when running baseline updates and performance tests in the Metal Performance Tracker tool. The tool uses a multi-iteration statistical approach for more accurate and reliable performance measurements.
 
-## 1. Baseline Configuration
+## Baseline Configuration
 
 ```
 Updating performance baseline...
@@ -27,7 +27,7 @@ Progress: 100% (100/100)
   - **Geometry complexity:** Complexity level from 1/10 to 10/10
   - **Resolution scale:** Scaling factor applied to the base resolution
 
-## 2. Baseline Results
+## Baseline Results
 ```
 ============================================================
 PERFORMANCE BASELINE COMPLETE
@@ -81,7 +81,7 @@ Program ended with exit code: 0
 
 **Performance Impact:** The result of the baseline run
 
-## 3. Baseline Saving
+## Baseline Saving
 
 ```
 ==================================================
@@ -102,7 +102,7 @@ Program ended with exit code: 0
 - Exit code 0 indicates successful completion
 - Non-zero exit codes indicate errors
 
-## 4. Logic
+## Logic
 **Statistical Analysis:**
 - **Measurement Summary**: Overview of the test run and device information
 - **Statistical Analysis**: Detailed performance statistics with quality assessment
