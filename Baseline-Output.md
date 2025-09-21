@@ -51,17 +51,17 @@ Program ended with exit code: 0
 **Test Configuration**: The name of the baseline being used
 
 **Parameters:**
-- **Resolution:** The render target dimensions (width × height) 
-- **Triangle count:** Number of triangles being rendered
-- **Geometry complexity:** Complexity level from 1/10 to 10/10
-- **Resolution scale:** Scaling factor applied to the base resolution
+  - **Resolution:** The render target dimensions (width × height) 
+  - **Triangle count:** Number of triangles being rendered
+  - **Geometry complexity:** Complexity level from 1/10 to 10/10
+  - **Resolution scale:** Scaling factor applied to the base resolution
 
-**Measurement Summary**: 
-- **Iterations:** 
-- **Device: **
-- **Configuration:** 
+**Measurement Summary:** 
+  - **Iterations:** The
+  - **Device: ** The
+  - **Configuration:** The
 
-- **Statistical Analysis**: 
+**Statistical Analysis**: 
   - **Average**: Average GPU execution time across all iterations
   - **Standard Deviation**: Measure of variability in the measurements
   - **Range**: Minimum and maximum values observed
@@ -70,15 +70,16 @@ Program ended with exit code: 0
   - **Quality**: Categorical assessment based on coefficient of variation
   - **Sample Count**: Total number of measurements used
 
+**Stage Utilization**: Statistical analysis of GPU utilization metrics
+  - **Average Vertex Utilization**: Mean vertex shader utilization with standard deviation
+  - **Average Fragment Utilization**: Mean fragment shader utilization with standard deviation
+  - **Average Total Utilization**: Mean total GPU utilization with standard deviation
+
+### **Logic:**
 **Statistical Analysis:**
 - **Measurement Summary**: Overview of the test run and device information
 - **Statistical Analysis**: Detailed performance statistics with quality assessment
 - **Performance Impact**: Calculated GPU workload classification based on actual results
-
-**Stage Utilization**: Statistical analysis of GPU utilization metrics
-- **Average Vertex Utilization**: Mean vertex shader utilization with standard deviation
-- **Average Fragment Utilization**: Mean fragment shader utilization with standard deviation
-- **Average Total Utilization**: Mean total GPU utilization with standard deviation
 
 **Multi-Iteration Benefits:**
 - **Improved Accuracy**: Multiple measurements reduce variability and noise
