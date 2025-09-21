@@ -2,7 +2,7 @@ This guide explains the output format when running baseline updates and performa
 
 ## Output Breakdown
 
-### 1. Test Configuration
+### 1. Baseline Configuration
 
 ```
 Updating performance baseline...
@@ -16,7 +16,21 @@ Parameters:
 
 Running 100 iterations for statistical analysis...
 Progress: 100% (100/100)
+```
 
+### **What it shows:**
+**Updating performance baseline:** The operation being executed
+
+**Test Configuration:** The name of the baseline being used
+
+**Parameters:**
+  - **Resolution:** The render target dimensions (width × height) 
+  - **Triangle count:** Number of triangles being rendered
+  - **Geometry complexity:** Complexity level from 1/10 to 10/10
+  - **Resolution scale:** Scaling factor applied to the base resolution
+
+### 2. Baseline Results
+```
 ============================================================
 PERFORMANCE BASELINE COMPLETE
 ============================================================
@@ -46,15 +60,6 @@ Baseline saved to: /path/to/project/Data/performance_baseline.json
 Baseline updated successfully!
 Program ended with exit code: 0
 ```
-
-### **What it shows:**
-**Test Configuration**: The name of the baseline being used
-
-**Parameters:**
-  - **Resolution:** The render target dimensions (width × height) 
-  - **Triangle count:** Number of triangles being rendered
-  - **Geometry complexity:** Complexity level from 1/10 to 10/10
-  - **Resolution scale:** Scaling factor applied to the base resolution
 
 **Measurement Summary:** 
   - **Iterations:** The
