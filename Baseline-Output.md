@@ -1,8 +1,6 @@
 This guide explains the output format when running baseline updates and performance tests in the Metal Performance Tracker tool. The tool uses a multi-iteration statistical approach for more accurate and reliable performance measurements.
 
-## Output Breakdown
-
-### 1. Baseline Configuration
+## 1. Baseline Configuration
 
 ```
 Updating performance baseline...
@@ -29,7 +27,7 @@ Progress: 100% (100/100)
   - **Geometry complexity:** Complexity level from 1/10 to 10/10
   - **Resolution scale:** Scaling factor applied to the base resolution
 
-### 2. Baseline Results
+## 2. Baseline Results
 ```
 ============================================================
 PERFORMANCE BASELINE COMPLETE
@@ -61,6 +59,7 @@ Baseline updated successfully!
 Program ended with exit code: 0
 ```
 
+### **Explanation:**
 **Measurement Summary:** 
   - **Iterations:** The
   - **Device:** The
@@ -80,7 +79,30 @@ Program ended with exit code: 0
   - **Average Fragment Utilization**: Mean fragment shader utilization with standard deviation
   - **Average Total Utilization**: Mean total GPU utilization with standard deviation
 
-### **Logic:**
+**Performance Impact:** The result of the baseline run
+
+## 3. Baseline Saving
+
+```
+==================================================
+Baseline saved to: /path/to/project/Data/performance_baseline.json
+Baseline updated successfully!
+Program ended with exit code: 0
+```
+
+### **Explanation:**
+- **Baseline saved to**: Full path where the baseline data was saved
+- **Baseline updated successfully!**: Confirmation of successful save
+- **Program ended with exit code**: Completion status
+
+**Understanding the Save Process:**
+- All baseline configurations use the same JSON file (`performance_baseline.json`)
+- Each `--update-baseline` command overwrites the existing baseline file
+- The file is saved to the project's `Data/` folder
+- Exit code 0 indicates successful completion
+- Non-zero exit codes indicate errors
+
+## 4. Logic
 **Statistical Analysis:**
 - **Measurement Summary**: Overview of the test run and device information
 - **Statistical Analysis**: Detailed performance statistics with quality assessment
@@ -203,26 +225,7 @@ PERFORMANCE STATISTICS:
   - Low hit rates may suggest memory bandwidth bottlenecks
 - **Instructions Executed** provides insight into computational complexity
 
-### 5. Baseline Saving
 
-```
-==================================================
-Baseline saved to: /path/to/project/Data/performance_baseline.json
-Baseline updated successfully!
-Program ended with exit code: 0
-```
-
-**What it shows:**
-- **Baseline saved to**: Full path where the baseline data was saved
-- **Baseline updated successfully!**: Confirmation of successful save
-- **Program ended with exit code**: Completion status
-
-**Understanding the Save Process:**
-- All baseline configurations use the same JSON file (`performance_baseline.json`)
-- Each `--update-baseline` command overwrites the existing baseline file
-- The file is saved to the project's `Data/` folder
-- Exit code 0 indicates successful completion
-- Non-zero exit codes indicate errors
 
 ## Key Metrics to Monitor
 
