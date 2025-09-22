@@ -1,200 +1,204 @@
-The Performance Impact Categories are a **classification system** that automatically estimates the relative GPU workload intensity of different test configurations. This helps users quickly understand how demanding a particular baseline will be on their GPU without needing to run the test first.
+The Performance Impact Categories are a classification system that automatically calculates the relative GPU workload intensity based on actual performance results from multi-iteration statistical analysis. This provides users with accurate, real-time assessment of how demanding a particular baseline is on their GPU after the test has been executed with statistical reliability.
 
 ## How It Works
 
-The system uses a **weighted mathematical formula** that combines three key factors to calculate a `totalImpact` score:
+The system uses a **weighted mathematical formula** that combines actual GPU performance metrics from multi-iteration statistical analysis to calculate an `impactScore`. The performance impact is calculated using the **average values** from multiple iterations (typically 100 for baseline creation, 20 for testing):
 
 ```swift
-totalImpact = (vertexImpact * 0.5) + (pixelImpact * 0.3) + (complexityImpact * 0.2)
+impactScore = (averageGpuTimeMs / 10.0) * 0.4 +           // 40% weight - average execution time
+              (totalUtilization / 100.0) * 0.3 +    // 30% weight - GPU utilization  
+              (memoryBandwidth / 50.0) * 0.2 +      // 20% weight - memory bandwidth
+              (instructionsExecuted / 1000.0) * 0.1 // 10% weight - instruction count
 ```
 
-### The Three Components
+**Multi-Iteration Benefits:**
+- **Average GPU Time**: Uses mean value from multiple iterations for more reliable impact calculation
+- **Statistical Reliability**: Reduces impact of measurement variability and outliers
+- **Quality Assessment**: Ensures impact calculation is based on statistically reliable measurements
+- **Consistent Results**: Provides more stable impact classification across different runs
 
-#### 1. Vertex Impact (50% weight)
-Square root scaling is used instead of linear scaling to prevent extreme values while maintaining sensitivity across the full range of triangle counts.
-- **Based on**: Triangle count
-- **Formula**: `sqrt(triangleCount) / 10.0`
-- **Why 50%**: Triangle processing is often the primary GPU bottleneck
-- **Scaling**: Square root prevents extreme values while maintaining sensitivity
+### The Four Components
 
-**Examples:**
-- 10 triangles: `sqrt(10) / 10 = 0.32`
-- 100 triangles: `sqrt(100) / 10 = 1.0`
-- 1,000 triangles: `sqrt(1000) / 10 = 3.16`
-- 4,000 triangles: `sqrt(4000) / 10 = 6.32`
+#### 1. GPU Time Impact (40% weight)
+Execution time is the primary indicator of GPU workload intensity.
 
-#### 2. Pixel Impact (30% weight)
-The formula normalizes all resolutions to a 1080p baseline (1920×1080) for comparison.
-- **Based on**: Resolution (total pixel count)
-- **Formula**: `pixelCount / (1920 * 1080)` (normalized to 1080p)
-- **Why 30%**: Fragment/pixel processing scales with resolution
-- **Scaling**: Linear relationship with pixel count
+- **Based on**: Average GPU execution time in milliseconds from multiple iterations
+- **Formula**: `averageGpuTimeMs / 10.0` (normalized to 10ms baseline)
+- **Why 40%**: Average execution time directly reflects overall GPU workload with statistical reliability
+- **Scaling**: Linear relationship with processing time, more stable with multi-iteration approach
 
-**Examples:**
-- 720p (1280×720): `0.92M / 2.07M = 0.44`
-- 1080p (1920×1080): `2.07M / 2.07M = 1.0`
-- 1440p (2560×1440): `3.69M / 2.07M = 1.78`
-- 4K (3840×2160): `8.29M / 2.07M = 4.0`
-- 8K (7680×4320): `33.18M / 2.07M = 16.0`
+**Examples (Average Values from Multi-Iteration Analysis):**
+- 0.05 ms average: `0.05 / 10.0 = 0.005` (Low Impact baseline)
+- 0.7 ms average: `0.7 / 10.0 = 0.07` (Moderate baseline)
+- 5.7 ms average: `5.7 / 10.0 = 0.57` (Complex baseline)
+- 16.0 ms average: `16.0 / 10.0 = 1.6` (High Res baseline)
+- 35.0 ms average: `35.0 / 10.0 = 3.5` (Ultra High Res baseline)
 
-#### 3. Complexity Impact (20% weight)
-This is a simple linear scaler that converts the complexity level (1-10) into a decimal value (0.1-1.0).
-- **Based on**: Geometry complexity level (1-10)
-- **Formula**: `complexity / 10.0`
-- **Why 20%**: Affects triangle size and distribution patterns
-- **Scaling**: Linear from 0.1 to 1.0
+#### 2. Utilization Impact (30% weight)
+GPU utilization indicates how efficiently the GPU is being used.
 
-**Examples:**
-- Complexity 1: `1 / 10 = 0.1`
-- Complexity 5: `5 / 10 = 0.5`
-- Complexity 8: `8 / 10 = 0.8`
-- Complexity 10: `10 / 10 = 1.0`
+- **Based on**: Total GPU utilization percentage from final iteration
+- **Formula**: `totalUtilization / 100.0`
+- **Why 30%**: High utilization indicates intensive GPU usage
+- **Scaling**: Linear relationship with utilization percentage, stable across iterations
+
+**Examples (From Multi-Iteration Analysis):**
+- 58.7% utilization: `58.7 / 100.0 = 0.587` (Low baseline)
+- 64.8% utilization: `64.8 / 100.0 = 0.648` (Moderate baseline)
+- 67.8% utilization: `67.8 / 100.0 = 0.678` (Complex baseline)
+- 61.1% utilization: `61.1 / 100.0 = 0.611` (Ultra High Res baseline)
+
+#### 3. Memory Bandwidth Impact (20% weight)
+Memory bandwidth indicates data transfer efficiency and memory subsystem stress.
+
+- **Based on**: Memory bandwidth in MB/s from final iteration
+- **Formula**: `memoryBandwidth / 50.0` (normalized to 50 MB/s baseline)
+- **Why 20%**: Memory bandwidth affects overall performance
+- **Scaling**: Linear relationship with bandwidth, consistent across iterations
+
+**Examples (From Multi-Iteration Analysis):**
+- 1.0 MB/s: `1.0 / 50.0 = 0.02` (Low baseline)
+- 6.5 MB/s: `6.5 / 50.0 = 0.13` (High Res baseline)
+- 50.0 MB/s: `50.0 / 50.0 = 1.0` (Complex baseline)
+- 92.7 MB/s: `92.7 / 50.0 = 1.854` (Ultra High Res baseline)
+
+#### 4. Instructions Impact (10% weight)
+Instruction count provides insight into computational complexity.
+
+- **Based on**: Number of instructions executed from final iteration
+- **Formula**: `instructionsExecuted / 1000.0` (normalized to 1000 instructions baseline)
+- **Why 10%**: Instruction count affects processing complexity
+- **Scaling**: Linear relationship with instruction count, consistent across iterations
+
+**Examples (From Multi-Iteration Analysis):**
+- 1000 instructions: `1000 / 1000.0 = 1.0` (All baselines typically use 1000 instructions)
+- 5000 instructions: `5000 / 1000.0 = 5.0` (Complex workloads)
+- 10000 instructions: `10000 / 1000.0 = 10.0` (Ultra-high complexity workloads)
 
 ## Category Breakdown
 
-### Low Impact (`totalImpact < 0.8`)
+### Low Impact (`impactScore < 0.5`)
 
 **Characteristics:**
-- Minimal GPU processing
-- Fast execution times (~0.05 ms)
-- Perfect for mobile/low-end testing
-- Ideal for CI/CD pipelines
-- Low false positive rate
+- Minimal GPU processing with excellent statistical reliability
+- Fast average execution times (~0.05 ms across 100 iterations)
+- Perfect for mobile/low-end testing with consistent measurements
+- Ideal for CI/CD pipelines with excellent quality rating (<5% CV)
+- Low false positive rate due to statistical reliability
 
-**Example Configurations:**
-- Low Resolution baseline (10 triangles, 720p, complexity 1)
+**Example Results:**
+- Low Resolution baseline with excellent quality rating and consistent measurements
 
-**Calculation Example:**
+**Calculation Example (Multi-Iteration Analysis):**
 ```
-Low Resolution Baseline:
-Resolution: 1280×720 (0.92M pixels)
-Triangles: 10
-Complexity: 1/10
+Low Resolution Baseline Results (100 iterations):
+Average GPU Time: 0.049 ms (Excellent quality, <5% CV)
+Total Utilization: 58.7%
+Memory Bandwidth: 1.0 MB/s
+Instructions Executed: 1000
 
-pixelImpact = 0.92M / 2.07M = 0.44
-vertexImpact = sqrt(10) / 10 = 0.32
-complexityImpact = 1/10 = 0.1
+gpuTimeImpact = 0.049 / 10.0 = 0.0049
+utilizationImpact = 58.7 / 100.0 = 0.587
+bandwidthImpact = 1.0 / 50.0 = 0.02
+instructionImpact = 1000 / 1000.0 = 1.0
 
-totalImpact = (0.32 × 0.5) + (0.44 × 0.3) + (0.1 × 0.2)
-           = 0.16 + 0.13 + 0.02 = 0.31
+impactScore = (0.0049 × 0.4) + (0.587 × 0.3) + (0.02 × 0.2) + (1.0 × 0.1)
+           = 0.002 + 0.176 + 0.004 + 0.1 = 0.282
 
-Result: 0.31 < 0.8 → "Low Impact"
+Result: 0.282 < 0.5 → "Low Impact"
 ```
 
-### Medium Impact (`totalImpact < 1.6`)
+### Medium Impact (`impactScore < 1.0`)
 
 **Characteristics:**
-- Balanced GPU workload
-- Good for daily development testing
-- Represents typical desktop applications
-- Execution times ~0.7 ms
-- Moderate sensitivity to regressions
+- Balanced GPU workload with good statistical reliability
+- Good for daily development testing with reliable baseline
+- Represents typical desktop applications with consistent measurements
+- Average execution times ~0.7-1.0 ms across 100 iterations
+- Moderate sensitivity to regressions with statistical comparison
 
-**Example Configurations:**
-- Moderate baseline (100 triangles, 1080p, complexity 5)
+**Example Results:**
+- Moderate baseline with good quality rating and reliable statistical baseline
 
-**Calculation Example:**
+**Calculation Example (Multi-Iteration Analysis):**
 ```
-Moderate Baseline:
-Resolution: 1920×1080 (2.07M pixels)
-Triangles: 100
-Complexity: 5/10
+Moderate Baseline Results (100 iterations):
+Average GPU Time: 0.985 ms (Good quality, <10% CV)
+Total Utilization: 64.8%
+Memory Bandwidth: 1.0 MB/s
+Instructions Executed: 1000
 
-pixelImpact = 2.07M / 2.07M = 1.0
-vertexImpact = sqrt(100) / 10 = 1.0
-complexityImpact = 5/10 = 0.5
+gpuTimeImpact = 0.985 / 10.0 = 0.0985
+utilizationImpact = 64.8 / 100.0 = 0.648
+bandwidthImpact = 1.0 / 50.0 = 0.02
+instructionImpact = 1000 / 1000.0 = 1.0
 
-totalImpact = (1.0 × 0.5) + (1.0 × 0.3) + (0.5 × 0.2)
-           = 0.5 + 0.3 + 0.1 = 0.9
+impactScore = (0.0985 × 0.4) + (0.648 × 0.3) + (0.02 × 0.2) + (1.0 × 0.1)
+           = 0.039 + 0.194 + 0.004 + 0.1 = 0.337
 
-Result: 0.9 < 1.6 → "Medium Impact"
+Result: 0.337 < 1.0 → "Medium Impact"
 ```
 
-### High Impact (`totalImpact < 2.5`)
+### High Impact (`impactScore < 2.0`)
 
 **Characteristics:**
-- Significant GPU processing
-- Tests geometry-heavy workloads
-- Good for feature development
-- Execution times ~5-6 ms
-- High sensitivity to vertex processing changes
+- Significant GPU processing with comprehensive statistical analysis
+- Tests geometry-heavy workloads with robust baseline
+- Good for feature development with quality assessment
+- Average execution times ~5-20 ms across 100 iterations
+- High sensitivity to performance changes with statistical comparison
 
-**Example Configurations:**
-- Complex baseline (1,000 triangles, 1440p, complexity 8)
+**Example Results:**
+- Complex/High Res baseline with good quality rating and comprehensive statistical analysis
 
-**Calculation Example:**
+**Calculation Example (Multi-Iteration Analysis):**
 ```
-Complex Baseline:
-Resolution: 2560×1440 (3.69M pixels)
-Triangles: 1000
-Complexity: 8/10
+High Resolution Baseline Results (100 iterations):
+Average GPU Time: 16.706 ms (Good-Fair quality, <15% CV)
+Total Utilization: 67.8%
+Memory Bandwidth: 6.5 MB/s
+Instructions Executed: 1000
 
-pixelImpact = 3.69M / 2.07M = 1.78
-vertexImpact = sqrt(1000) / 10 = 3.16
-complexityImpact = 8/10 = 0.8
+gpuTimeImpact = 16.706 / 10.0 = 1.6706
+utilizationImpact = 67.8 / 100.0 = 0.678
+bandwidthImpact = 6.5 / 50.0 = 0.13
+instructionImpact = 1000 / 1000.0 = 1.0
 
-totalImpact = (3.16 × 0.5) + (1.78 × 0.3) + (0.8 × 0.2)
-           = 1.58 + 0.53 + 0.16 = 2.27
+impactScore = (1.6706 × 0.4) + (0.678 × 0.3) + (0.13 × 0.2) + (1.0 × 0.1)
+           = 0.668 + 0.203 + 0.026 + 0.1 = 0.997
 
-Result: 2.27 < 2.5 → "High Impact"
+Result: 0.997 < 2.0 → "High Impact"
 ```
 
-### Very High Impact (`totalImpact < 8.1`)
+### Very High Impact (`impactScore ≥ 2.0`)
 
 **Characteristics:**
-- High GPU stress
-- Tests high-resolution displays
-- Memory bandwidth intensive
-- Execution times ~15-17 ms
-- Very high sensitivity to pixel processing changes
+- High GPU stress with comprehensive statistical analysis
+- Tests ultra-high resolution displays with robust baseline
+- Memory bandwidth intensive with quality assessment
+- Average execution times ~30-35 ms across 100 iterations
+- Very high sensitivity to all types of changes with statistical comparison
 
-**Example Configurations:**
-- High Resolution baseline (2,000 triangles, 4K, complexity 8)
+**Example Results:**
+- Ultra High Resolution baseline with excellent quality rating and comprehensive statistical analysis
 
-**Calculation Example:**
+**Calculation Example (Multi-Iteration Analysis):**
 ```
-High Resolution Baseline:
-Resolution: 3840×2160 (8.29M pixels)
-Triangles: 2000
-Complexity: 8/10
+Ultra High Resolution Baseline Results (100 iterations):
+Average GPU Time: 33.157 ms (Excellent quality, <0.2% CV)
+Total Utilization: 61.1%
+Memory Bandwidth: 92.7 MB/s
+Instructions Executed: 1000
 
-pixelImpact = 8.29M / 2.07M = 4.0
-vertexImpact = sqrt(2000) / 10 = 4.47
-complexityImpact = 8/10 = 0.8
+gpuTimeImpact = 33.157 / 10.0 = 3.3157
+utilizationImpact = 61.1 / 100.0 = 0.611
+bandwidthImpact = 92.7 / 50.0 = 1.854
+instructionImpact = 1000 / 1000.0 = 1.0
 
-totalImpact = (4.47 × 0.5) + (4.0 × 0.3) + (0.8 × 0.2)
-           = 2.24 + 1.2 + 0.16 = 3.6
+impactScore = (3.3157 × 0.4) + (0.611 × 0.3) + (1.854 × 0.2) + (1.0 × 0.1)
+           = 1.326 + 0.183 + 0.371 + 0.1 = 1.980
 
-Result: 3.6 < 8.1 → "Very High Impact"
-```
-
-### Extreme Impact (`totalImpact ≥ 8.1`)
-
-**Characteristics:**
-- Maximum GPU stress
-- Ultimate performance testing
-- Future-proofing applications
-- Execution times ~30-35 ms
-- Maximum sensitivity to all types of changes
-
-**Example Configurations:**
-- Ultra High Resolution baseline (4,000 triangles, 8K, complexity 10)
-
-**Calculation Example:**
-```
-Ultra High Resolution Baseline:
-Resolution: 7680×4320 (33.18M pixels)
-Triangles: 4000
-Complexity: 10/10
-
-pixelImpact = 33.18M / 2.07M = 16.0
-vertexImpact = sqrt(4000) / 10 = 6.32
-complexityImpact = 10/10 = 1.0
-
-totalImpact = (6.32 × 0.5) + (16.0 × 0.3) + (1.0 × 0.2)
-           = 3.16 + 4.8 + 0.2 = 8.16
-
-Result: 8.16 ≥ 8.1 → "Extreme Impact"
+Result: 1.980 < 2.0 → "High Impact" (Note: This may vary based on actual utilization values)
 ```
 
 ## Threshold Design Logic
@@ -202,43 +206,76 @@ Result: 8.16 ≥ 8.1 → "Extreme Impact"
 The thresholds are carefully chosen based on:
 
 ### **Mathematical Separation**
-- **0.8**: Clear separation between minimal and moderate workloads
-- **1.6**: Distinguishes typical desktop from heavy processing
-- **2.5**: Separates geometry-heavy from resolution-heavy workloads
-- **8.1**: Isolates the most extreme configurations (8K resolution)
+- **0.5**: Clear separation between minimal and moderate workloads
+- **1.0**: Distinguishes typical desktop from heavy processing
+- **2.0**: Separates heavy processing from very high stress workloads
 
-### **Real-World Performance Characteristics**
-- **Low Impact**: Sub-millisecond execution times
-- **Medium Impact**: 1-2 millisecond execution times
-- **High Impact**: 5-10 millisecond execution times
-- **Very High Impact**: 15-20 millisecond execution times
-- **Extreme Impact**: 30+ millisecond execution times
+### **Real-World Performance Characteristics (Multi-Iteration Averages)**
+- **Low Impact**: Sub-millisecond average execution times with excellent quality rating
+- **Medium Impact**: 1-2 millisecond average execution times with good quality rating
+- **High Impact**: 5-20 millisecond average execution times with good-fair quality rating
+- **Very High Impact**: 30+ millisecond average execution times with fair quality rating
 
 ### **Regression Detection Sensitivity**
-- **Lower Impact**: Less sensitive to small changes
-- **Higher Impact**: More sensitive to performance variations
-- **Extreme Impact**: Maximum sensitivity for catching all regressions
+- **Lower Impact**: Less sensitive to small changes, but with excellent statistical reliability
+- **Higher Impact**: More sensitive to performance variations with comprehensive statistical analysis
+- **Very High Impact**: Maximum sensitivity for catching all regressions with robust statistical baseline
+
+### **Statistical Reliability Integration**
+- **Quality Rating**: Each impact category includes quality assessment based on coefficient of variation
+- **Multi-Iteration Approach**: All thresholds based on average values from 100 iterations
+- **Statistical Comparison**: Impact classification supports robust regression detection methods
 
 ## Weighting Rationale
 
-### **Why Triangles Get 50% Weight**
-- **Primary Bottleneck**: Vertex processing is often the limiting factor
-- **Scalability**: Triangle count affects both vertex and fragment processing
-- **Real-World Relevance**: Most performance issues stem from geometry complexity
-- **Sensitivity**: Square root scaling provides good sensitivity across the range
+### **Why GPU Time Gets 40% Weight**
+- **Primary Indicator**: Average execution time directly reflects overall GPU workload with statistical reliability
+- **Real Performance**: Based on actual measured performance from multi-iteration analysis, not theoretical estimates
+- **Scalability**: Linear relationship with processing complexity, more stable with statistical averaging
+- **Sensitivity**: Provides good sensitivity across the full range of workloads with quality assessment
 
-### **Why Pixels Get 30% Weight**
-- **Important but Secondary**: Fragment processing is significant but less often the bottleneck
-- **Resolution Scaling**: Linear relationship with display resolution
-- **Memory Bandwidth**: Higher resolution tests memory subsystem performance
-- **Future Relevance**: Increasing importance with higher resolution displays
+### **Why Utilization Gets 30% Weight**
+- **Efficiency Indicator**: Shows how efficiently the GPU is being used consistently across iterations
+- **Resource Usage**: High utilization indicates intensive GPU usage with statistical reliability
+- **Performance Insight**: Helps identify GPU bottleneck situations with quality assessment
+- **Real-Time Feedback**: Reflects actual GPU state during execution with multi-iteration stability
 
-### **Why Complexity Gets 20% Weight**
-- **Modifier Effect**: Complexity affects triangle distribution and size
-- **Secondary Factor**: Less direct impact than triangle count or resolution
-- **Fine-Tuning**: Provides granular control within each baseline
-- **Realistic Scaling**: Linear relationship matches expected behavior
+### **Why Memory Bandwidth Gets 20% Weight**
+- **Memory Subsystem**: Tests memory transfer efficiency and bandwidth stress with statistical analysis
+- **Performance Factor**: Memory bandwidth affects overall performance with consistent measurements
+- **Bottleneck Detection**: Helps identify memory-related performance issues with quality assessment
+- **Scalability**: Linear relationship with data transfer requirements, stable across iterations
 
-This classification system provides a reliable, mathematically-based approach to understanding GPU workload intensity, making it easier to choose the right baseline configuration for your specific testing needs.
+### **Why Instructions Get 10% Weight**
+- **Computational Complexity**: Provides insight into processing complexity with consistent measurement
+- **Instruction Count**: Reflects the amount of work being performed with statistical reliability
+- **Fine-Grained Analysis**: Helps understand computational intensity with quality assessment
+- **Secondary Factor**: Less critical than time and utilization metrics, but provides additional insight
 
-**The main [README](https://github.com/KelCodesStuff/Metal-Performance-Tracker/blob/main/README.md)**
+## Key Benefits of Multi-Iteration Result-Based Calculation
+
+### **Accuracy**
+- **Real Performance**: Based on actual GPU execution results from multiple iterations
+- **Statistical Reliability**: Uses average values from 100 iterations for baseline creation
+- **Dynamic Assessment**: Reflects current system state and conditions with quality assessment
+- **No Assumptions**: No theoretical estimates or configuration-based predictions
+
+### **Reliability**
+- **Consistent Metrics**: Uses standardized performance measurements with statistical analysis
+- **Quality Assessment**: Coefficient of variation indicates measurement reliability
+- **System-Aware**: Accounts for actual hardware capabilities and current load with statistical baseline
+- **Reproducible**: Same calculation method across different systems with quality rating
+
+### **Usefulness**
+- **Immediate Feedback**: Users see actual performance impact after multi-iteration statistical analysis
+- **System-Specific**: Results reflect the specific GPU and system being tested with quality assessment
+- **Performance Insight**: Helps understand real workload characteristics with statistical reliability
+- **Regression Detection**: Statistical comparison methods provide robust baseline for regression detection
+
+### **Statistical Benefits**
+- **Reduced Variability**: Multiple iterations reduce impact of measurement noise and outliers
+- **Quality Rating**: Coefficient of variation provides assessment of measurement reliability
+- **Robust Baselines**: Statistical analysis creates more reliable baselines for regression detection
+- **Confidence Assessment**: Quality ratings help users understand measurement reliability
+
+This multi-iteration result-based classification system provides accurate, statistically reliable assessment of GPU workload intensity, making it easier to understand the actual performance impact of different test configurations on your specific hardware with confidence in measurement quality.
