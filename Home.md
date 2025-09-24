@@ -1,1 +1,1 @@
-Welcome to the Metal Performance Tracker! This wiki provides comprehensive guides for understanding, configuring, and using the Metal Performance Tracker for GPU performance regression testing.
+Welcome to the Metal Performance Tester! This wiki provides comprehensive guides for understanding, configuring, and using the Metal Performance Tester for GPU performance testing.
