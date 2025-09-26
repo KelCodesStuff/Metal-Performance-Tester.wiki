@@ -10,7 +10,7 @@ GRAPHICS PERFORMANCE BASELINE
 
 Graphics Baseline Configuration:
 - Baseline: Ultra High Graphics Baseline
-- Device: Apple M1
+- Device: Apple M1 Pro
 - Triangle count: 10000
 - Geometry complexity: 10/10
 - Resolution: 7680x4320
@@ -31,7 +31,7 @@ Graphics Baseline Configuration:
 ## Baseline Results
 ```
 Frequency:
-- FPS: 15.0 (13.6 - 15.1)
+- FPS: 30 (30.5 - 32.2)
 
 Render Time:
 - Average: 66.745 ms
