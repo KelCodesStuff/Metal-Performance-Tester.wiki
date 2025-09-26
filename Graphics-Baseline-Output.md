@@ -1,6 +1,6 @@
-This guide explains the output when running baselines and graphics performance tests in the Metal Performance Tester tool. The tool uses real GPU performance counter data and multi-iteration statistical analysis for accurate and reliable performance measurements.
+This guide explains the output when running graphics baselines and graphics performance tests in the Metal Performance Tester tool. The tool uses real GPU performance counter data and multi-iteration statistical analysis for accurate and reliable performance measurements.
 
-## Baseline Configuration
+## Graphics Baseline Configuration
 
 ```
 Running 100 iterations to create graphics baseline...
