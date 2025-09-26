@@ -9,8 +9,8 @@ Progress: (100/100)
 GRAPHICS PERFORMANCE BASELINE
 
 Graphics Baseline Configuration:
-- Baseline: Ultra High Baseline
-- Device: AMD Radeon Pro 5300M
+- Baseline: Ultra High Graphics Baseline
+- Device: Apple M1
 - Triangle count: 10000
 - Geometry complexity: 10/10
 - Resolution: 7680x4320
