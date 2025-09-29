@@ -1,4 +1,4 @@
-This guide explains the output when running compute baselines and compute performance tests in the Metal Performance Tester tool. The tool uses real GPU performance counter data and multi-iteration statistical analysis for accurate and reliable performance measurements.
+This guide explains the output when running compute baselines and compute tests in the Metal Performance Tester tool. The tool uses real GPU performance counter data and multi-iteration statistical analysis for accurate and reliable performance measurements.
 
 ## Compute Baseline Configuration
 
@@ -28,7 +28,7 @@ Compute Baseline Configuration:
 
 ## Compute Baseline Results
 ```
-Operations:
+Compute Performance:
 - Throughput: 48.6 ops/sec (30.5 - 59.7)
 
 Compute Time:
@@ -53,9 +53,9 @@ Memory Statistics:
 
 ### **Explanation:**
 
-**Operations:**
+**Compute Performance:**
   - **Throughput**: Compute operations per second (min - max)
-  - Shows real-time operations capability of the GPU for compute workloads
+  - Shows real-time compute capability of the GPU for compute workloads
 
 **Compute Time:**
   - **Average**: Average GPU execution time across all iterations
@@ -71,10 +71,12 @@ Memory Statistics:
 
 **Memory Statistics**: Real GPU memory performance from hardware counters
   - **Memory Bandwidth**: Actual memory bandwidth usage in MB/s from GPU hardware
-  - **Cache Hits**: Real cache hit count from GPU hardware
-  - **Cache Misses**: Real cache miss count from GPU hardware
-  - **Cache Hit Rate**: Real cache efficiency percentage from hardware
   - **Instructions Executed**: Estimated instruction count based on compute workload complexity
+
+**Understanding Compute Utilization Values:**
+- **High Compute Utilization (80-100%)**: GPU compute units are working efficiently
+- **Medium Compute Utilization (50-80%)**: Balanced compute workload
+- **Low Compute Utilization (<50%)**: May indicate underutilization or memory bottlenecks
 
 **Understanding Compute Utilization Values:**
 - **High Compute Utilization (80-100%)**: GPU compute units are working efficiently
@@ -87,9 +89,9 @@ Memory Statistics:
 - **Low Threadgroup Efficiency (<60%)**: May indicate poor threadgroup sizing or memory bottlenecks
 
 **Understanding Memory Performance:**
-- **High Cache Hit Rate (90-100%)**: Excellent memory efficiency, no memory bottlenecks
-- **Medium Cache Hit Rate (70-90%)**: Good memory performance with some cache misses
-- **Low Cache Hit Rate (<70%)**: Potential memory optimization opportunities
+- **High Memory Bandwidth (>100GB/s)**: Excellent memory subsystem performance
+- **Medium Memory Bandwidth (50-100GB/s)**: Good memory performance for most workloads
+- **Low Memory Bandwidth (<50GB/s)**: May indicate memory bottlenecks or bandwidth limitations
 
 ## Real GPU Performance Counter Data
 
@@ -97,31 +99,29 @@ Memory Statistics:
 The Metal Performance Tester now uses real GPU performance counter data from the [Metal](https://developer.apple.com/documentation/metal) performance sampling system:
 
 - **Memory Bandwidth**: Direct measurement from GPU memory subsystem
-- **Cache Hits/Misses**: Real cache performance counters from GPU hardware
-- **Stage Utilization**: Actual GPU compute unit utilization from hardware
+- **Compute Utilization**: Actual GPU compute unit utilization from hardware
+- **Threadgroup Efficiency**: Real threadgroup execution efficiency from hardware
 - **Instructions Executed**: Intelligent estimates when hardware counters aren't available
 
 **Vendor-Specific Support:**
-- **AMD GPUs**: Full support for memory bandwidth and cache metrics
-- **Intel GPUs**: Compatible with Metal performance counter system
 - **Apple Silicon**: Native Metal performance counter integration
 
 ## Key Metrics to Monitor
 
 ### For Performance Analysis:
-1. ** Throughput**: Primary performance metric (real GPU execution time)
-2. **FPS**: Real-time performance capability
+1. **Throughput**: Primary performance metric (compute operations per second)
+2. **Compute Time**: Real GPU execution time for compute workloads
 3. **Memory Bandwidth**: Real GPU memory subsystem performance
-4. **Cache Hit Rate**: Real memory access efficiency from hardware
+4. **Compute Utilization**: Real GPU compute unit efficiency
 
 ### For Regression Detection:
-1. **Render Time**: Used for baseline comparison with statistical analysis
-2. **Stage Utilization**: Real GPU utilization to identify bottlenecks
+1. **Compute Time**: Used for baseline comparison with statistical analysis
+2. **Compute Utilization**: Real GPU utilization to identify bottlenecks
 3. **Memory Performance**: Hardware-based memory efficiency metrics
 
 ### For Optimization:
 1. **Compute vs Memory Utilization**: Real GPU compute unit vs memory utilization from hardware
-2. **Cache Performance**: Real memory access patterns from GPU hardware
+2. **Threadgroup Efficiency**: Real threadgroup execution efficiency from hardware
 3. **Instructions Executed**: Workload complexity analysis
 4. **Memory Bandwidth**: Real memory subsystem performance
 
@@ -130,7 +130,7 @@ The Metal Performance Tester now uses real GPU performance counter data from the
 ### Threadgroup Scaling:
 - Compute time increases with threadgroup count
 - Memory bandwidth requirements scale with threadgroup count
-- Cache performance may degrade with larger threadgroup counts
+- Threadgroup efficiency may vary with threadgroup sizing
 
 ### Complexity Scaling:
 - Higher complexity affects both compute and memory processing
@@ -140,7 +140,7 @@ The Metal Performance Tester now uses real GPU performance counter data from the
 ### Workload Scaling:
 - Compute utilization increases with workload complexity
 - Memory utilization scales with data access patterns
-- Cache performance depends on memory access locality
+- Throughput performance depends on compute workload efficiency
 
 ## Documentation
 The main project Metal Performance Tester [README](https://github.com/KelCodesStuff/Metal-Performance-Tester/blob/main/README.md) is here.
