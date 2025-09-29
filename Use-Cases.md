@@ -7,13 +7,13 @@ A game developer is implementing a new particle system for explosions. After add
 
 ```bash
 # 1. Establish baseline before adding the effect
-Metal-Performance-Tester --update-graphics-baseline --moderate
+Metal-Performance-Tester --update-graphics-baseline --graphics-moderate
 
 # 2. Implement the new particle system
 # ... development work ...
 
 # 3. Test performance impact
-Metal-Performance-Tester --run-test --moderate --threshold 5.0
+Metal-Performance-Tester --run-graphics-test --graphics-high --threshold 5.0
 ```
 
 **Result:** The tool detects a 12.3% performance regression (2.4ms increase) with statistical confidence, helping the developer optimize the particle system before release.
