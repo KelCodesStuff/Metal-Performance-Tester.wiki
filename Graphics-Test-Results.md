@@ -47,8 +47,7 @@ Performance Comparison:
 ```
 Statistical Analysis:
 - Mean Difference: 0.265 ms
-- 95% Confidence Interval: [-0.019, 0.550] ms
-- P-value: 0.067485
+- Confidence Interval: [-0.019, 0.550] ms
 - Statistical Significance: No
 - Regression Detected: No
 ```
@@ -62,19 +61,12 @@ Statistical Analysis:
   - Positive values = slower performance (higher frame time)
   - Negative values = faster performance (lower frame time)
 
-#### 95% Confidence Interval
+#### Confidence Interval
 - **Definition**: Range where the true mean difference likely falls
 - **Interpretation**:
   - **Includes zero**: No statistically significant difference
   - **Doesn't include zero**: Statistically significant difference
 - **Example**: [-0.019, 0.550] includes zero, so no significant change
-
-#### P-value
-- **Definition**: Probability that observed difference is due to chance
-- **Thresholds**:
-  - **< 0.05**: Statistically significant (5% chance it's random)
-  - **≥ 0.05**: Not statistically significant
-- **Your result**: 0.067485 > 0.05, so not significant
 
 #### Statistical Significance
 - **No**: Observed difference is within normal measurement variance
