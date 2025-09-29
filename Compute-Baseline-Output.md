@@ -9,7 +9,7 @@ Progress: (100/100)
 COMPUTE PERFORMANCE BASELINE
 
 Compute Baseline Configuration:
-- Baseline: Ultra High Compute Baseline
+- Baseline: Max Compute Baseline
 - Device: Apple M1 Pro
 - Threadgroup size: 16x16x1
 - Threadgroup count: 64x64x1
@@ -28,8 +28,8 @@ Compute Baseline Configuration:
 
 ## Compute Baseline Results
 ```
-Frequency:
-- FPS: 30 (30.5 - 32.2)
+Operations:
+- Throughput: 48.6 ops/sec (30.5 - 59.7)
 
 Compute Time:
 - Average: 66.745 ms
@@ -53,9 +53,9 @@ Memory Statistics:
 
 ### **Explanation:**
 
-**Frequency:**
-  - **FPS**: Frames per second with confidence interval (min - max)
-  - Shows real-time performance capability of the GPU for compute workloads
+**Operations:**
+  - **FPS**: Compute operations per second (min - max)
+  - Shows real-time operations capability of the GPU for compute workloads
 
 **Compute Time:**
   - **Average**: Average GPU execution time across all iterations
