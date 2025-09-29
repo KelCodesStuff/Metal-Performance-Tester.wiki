@@ -36,7 +36,7 @@ For CI/CD workflows, use the command-line interface:
 Metal-Performance-Tester --help
 
 # Update graphics performance baseline (moderate configuration)
-Metal-Performance-Tester --update-graphics-baseline --moderate
+Metal-Performance-Tester --update-graphics-baseline --graphics-moderate
 
 # Run graphics performance test against the baseline (moderate configuration)
-Metal-Performance-Tester --run-graphics-test --moderate
+Metal-Performance-Tester --run-graphics-test --graphics-moderate
