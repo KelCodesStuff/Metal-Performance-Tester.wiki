@@ -138,4 +138,6 @@ The Metal Performance Tester uses real GPU performance counter data from the [Me
 - Memory access patterns change with complexity levels
 
 ## Documentation
+The [Graphics Test Results](https://github.com/KelCodesStuff/Metal-Performance-Tester/wiki/Graphics-Test-Results) doc can be found here.
+
 The main project Metal Performance Tester [README](https://github.com/KelCodesStuff/Metal-Performance-Tester/blob/main/README.md) is here.
