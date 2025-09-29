@@ -25,7 +25,7 @@ The easiest way to use the tool is through Xcode's scheme selector:
 1. **Open Project:** Open `Metal-Performance-Tester.xcodeproj` in Xcode
 2. **Select Device:** Choose your target device
 3. **Run Baseline:** Select a baseline scheme `Ultra-High-Graphics-Baseline` or `Ultra-High-Compute-Baseline` and run it to establish a baseline
-4. **Run Test:** Select the corresponding test scheme `Ultra-High-Graphics-Baseline-Test` or `Ultra-High-Compute-Baseline-Test` and run it to see analysis results
+4. **Run Test:** Select the corresponding test scheme `Ultra-High-Graphics-Test` or `Ultra-High-Compute-Test` and run it to see analysis results
 5. **View Results:** Compare the baseline and test results from the console output
 
 ### Command Line Interface
@@ -37,7 +37,7 @@ For CI/CD workflows, use the command-line interface:
 Metal-Performance-Tester --help
 
 # Update graphics performance baseline (ultra-high-res configuration)
-Metal-Performance-Tester --update-graphics-baseline --graphics-ultra-high
+Metal-Performance-Tester --update-graphics-baseline --ultra-high
 
 # Run graphics performance test against the baseline (ultra-high-res configuration)
-Metal-Performance-Tester --run-test --ultra-high-res
+Metal-Performance-Tester --run-graphics-test --ultra-high
