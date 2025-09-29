@@ -54,7 +54,7 @@ Memory Statistics:
 ### **Explanation:**
 
 **Operations:**
-  - **FPS**: Compute operations per second (min - max)
+  - **Throughput**: Compute operations per second (min - max)
   - Shows real-time operations capability of the GPU for compute workloads
 
 **Compute Time:**
@@ -109,7 +109,7 @@ The Metal Performance Tester now uses real GPU performance counter data from the
 ## Key Metrics to Monitor
 
 ### For Performance Analysis:
-1. **Render Time**: Primary performance metric (real GPU execution time)
+1. ** Throughput**: Primary performance metric (real GPU execution time)
 2. **FPS**: Real-time performance capability
 3. **Memory Bandwidth**: Real GPU memory subsystem performance
 4. **Cache Hit Rate**: Real memory access efficiency from hardware
