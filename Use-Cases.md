@@ -25,7 +25,7 @@ A graphics programmer is optimizing a deferred rendering pipeline. They want to 
 
 ```bash
 # Test high-complexity workload
-Metal-Performance-Tester --run-test --complex --threshold 3.0
+Metal-Performance-Tester --run-graphics-test --graphics-complex --threshold 3.0
 
 # Output shows:
 # - Vertex Utilization: 89.2% (-15.3%)
@@ -45,10 +45,10 @@ A QA engineer needs to validate that a new game build maintains performance acro
 # Automated performance validation script
 
 # Test across multiple configurations
-Metal-Performance-Tester --run-test --low-res --threshold 5.0    # Mobile devices
-Metal-Performance-Tester --run-test --moderate --threshold 5.0   # Standard displays
-Metal-Performance-Tester --run-test --high-res --threshold 8.0   # 4K displays
-Metal-Performance-Tester --run-test --ultra-high-res --threshold 10.0  # 8K testing
+Metal-Performance-Tester --run-graphics-test --graphics-low --threshold 5.0    # Mobile devices
+Metal-Performance-Tester --run-graphics-test --graphics-moderate --threshold 5.0   # Standard displays
+Metal-Performance-Tester --run-graphics-test --graphics-high --threshold 8.0   # 4K displays
+Metal-Performance-Tester --run-graphics-test --graphics-max --threshold 10.0  # 8K testing
 
 # Exit with error if any regression detected
 ```
