@@ -7,7 +7,7 @@ A game developer is implementing a new particle system for explosions. After add
 
 ```bash
 # 1. Establish baseline before adding the effect
-Metal-Performance-Tester --update-baseline --moderate
+Metal-Performance-Tester --update-graphics-baseline --moderate
 
 # 2. Implement the new particle system
 # ... development work ...
