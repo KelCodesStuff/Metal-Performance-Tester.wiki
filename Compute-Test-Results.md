@@ -67,7 +67,6 @@ Performance Comparison:
 Statistical Analysis:
 - Mean Difference: -0.177 ms
 - 95% Confidence Interval: [-0.641, 0.287] ms
-- P-value: 0.454115
 - Statistical Significance: No
 - Regression Detected: No
 ```
@@ -88,13 +87,6 @@ Statistical Analysis:
   - **Includes zero**: No statistically significant difference
   - **Doesn't include zero**: Statistically significant difference
 - **Example**: [-0.641, 0.287] includes zero, so no significant change
-
-#### P-value
-- **Definition**: Probability that observed difference is due to chance
-- **Thresholds**:
-  - **< 0.05**: Statistically significant (5% chance it's random)
-  - **≥ 0.05**: Not statistically significant
-- **Your result**: 0.454115 > 0.05, so not significant
 
 #### Statistical Significance
 - **No**: Observed difference is within normal measurement variance
