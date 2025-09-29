@@ -66,7 +66,7 @@ Performance Comparison:
 ```
 Statistical Analysis:
 - Mean Difference: -0.177 ms
-- 95% Confidence Interval: [-0.641, 0.287] ms
+- Confidence Interval: [-0.641, 0.287] ms
 - Statistical Significance: No
 - Regression Detected: No
 ```
@@ -81,7 +81,7 @@ Statistical Analysis:
   - **Negative values**: Faster execution (performance improvement)
 - **Your result**: -0.177 ms (slightly faster, but not significant)
 
-#### 95% Confidence Interval
+#### Confidence Interval
 - **Definition**: Range where the true mean difference likely falls
 - **Interpretation**:
   - **Includes zero**: No statistically significant difference
